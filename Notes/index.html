@@ -6,8 +6,119 @@
 <title>Smart Campus | Notes</title>
 <link rel="stylesheet" href="/notes/style.css">
 <script src="/notes/script.js" defer></script>
+<style>/* ================= NAVBAR ================= */
+nav {
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(90deg,#00fff7,#ff00ff,#ffea00);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: logoFlow 6s ease infinite;
+}
+
+@keyframes logoFlow {
+    50% { background-position: 100% 50%; }
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #00fff7;
+    font-size: 14px;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #ff00ff;
+    transition: 0.3s;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+.toggle {
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* ================= LIGHT MODE ================= */
+body.light nav {
+    background: rgba(255,255,255,0.7);
+}
+
+body.light .logo {
+    background: none;
+    -webkit-text-fill-color: #2563eb;
+    color: #2563eb;
+}
+
+body.light nav ul li a {
+    color: #374151;
+}
+
+body.light nav ul li a::after {
+    background: #2563eb;
+}
+
+body.light .toggle {
+    color: #374151;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
 </head>
 <body>
+<nav>
+    <a href="/" class="logo">Smart Campus</a>
+
+    <div class="nav-right">
+        <ul>
+            <li><a href="/complaint">Complaint Box</a></li>
+            <li><a href="/classroom">Classroom Available</a></li>
+            <li><a href="/links">Important Links</a></li>
+            <li><a href="/notes">Notes</a></li>
+        </ul>
+
+        <div class="dark-toggle">
+            <button id="themeToggle">🌙 Dark Mode</button>
+        </div>
+    </div>
+</nav>
 
 <div class="app">
 
@@ -23,9 +134,6 @@
             <button onclick="showPage('student')">🎓 Student</button>
         </nav>
 
-        <div class="dark-toggle">
-            <button id="themeToggle">🌙 Dark Mode</button>
-        </div>
 
         <!-- Back to Main -->
         <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">

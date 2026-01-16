@@ -1,5 +1,5 @@
-RUN 
+RUN this
 
-Unicorn app : app --reload
+python app.py 
 
-this for every file in terminal then launch html file in Main page
+cmd in terminal of main page's index.html file

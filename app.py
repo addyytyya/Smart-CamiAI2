@@ -18,7 +18,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-API_KEY = "AIzaSyAP1GmvHZPVU-B5SiEpZM9BOohN0V4kouA" 
+API_KEY = "AIzaSyBKn43Y1seTDLFPbe9h_s0orMN8uYQhzEo" 
 client = genai.Client(api_key=API_KEY)
 
 MODEL_NAME = "models/gemini-2.5-flash"  
