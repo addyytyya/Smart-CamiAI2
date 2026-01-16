@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus | Empty Classrooms</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/classroom/style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h1>Smart Campus</h1>
+
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        🌙
+    </button>
+</header>
+
+
+<main class="page">
+    <div class="card">
+        <h2>Check Empty Classrooms</h2>
+        <p class="subtitle">Find available classrooms instantly</p>
+
+        <div class="field">
+            <label>Day</label>
+            <select id="day">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Time Slot</label>
+            <input id="time" placeholder="e.g. 11:00-12:00">
+        </div>
+
+        <button onclick="check()">Check Availability</button>
+
+        <div id="result"></div>
+    </div>
+</main>
+
+<footer>
+    © 2026 Smart Campus System
+</footer>
+
+<script src="/classroom/script.js"></script>
+</body>
+</html>

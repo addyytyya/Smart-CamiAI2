@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus | Notes</title>
+<link rel="stylesheet" href="/notes/style.css">
+<script src="/notes/script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        
+        <h2>Smart Campus</h2>
+
+        <nav>
+            <button onclick="showPage('main')">🏠 Home</button>
+            <button onclick="showPage('uploadPage')">📤 Upload Notes</button>
+            <button onclick="showPage('faculty')">👨‍🏫 Faculty</button>
+            <button onclick="showPage('student')">🎓 Student</button>
+        </nav>
+
+        <div class="dark-toggle">
+            <button id="themeToggle">🌙 Dark Mode</button>
+        </div>
+
+        <!-- Back to Main -->
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+            <a href="/" style="text-decoration: none;">
+                <button style="width: 100%; background: #2563eb; color: white;">
+                    ← Back to Main
+                </button>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+        <!-- HOME -->
+        <section id="main" class="page active">
+            <h1>Welcome 👋</h1>
+            <p class="subtitle">Ready to ace your exams today?</p>
+
+            <div class="grid">
+                <div class="card action">
+                    <h3>Upload Notes</h3>
+                    <p>Share your knowledge with campus</p>
+                    <button class="primary" onclick="showPage('uploadPage')">Upload Now</button>
+                </div>
+
+                <div class="card">
+                    <h3>Faculty Notes</h3>
+                    <p>Verified content by faculty</p>
+                    <button onclick="showPage('faculty')">Explore</button>
+                </div>
+
+                <div class="card">
+                    <h3>Student Notes</h3>
+                    <p>Peer-to-peer learning</p>
+                    <button onclick="showPage('student')">Explore</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPLOAD -->
+        <section id="uploadPage" class="page">
+            <h1>Upload New Notes</h1>
+
+            <div class="card wide">
+                <form id="noteForm">
+                    <input type="text" id="subject" placeholder="Subject / Course Name" required>
+
+                    <select id="role">
+                        <option>Faculty</option>
+                        <option>Student</option>
+                    </select>
+
+                    <input type="text" id="file_link" placeholder="Paste Drive / Cloud Link" required>
+
+                    <textarea id="description" placeholder="Description (optional)"></textarea>
+
+                    <button type="submit" class="primary">Upload Notes</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- FACULTY -->
+        <section id="faculty" class="page">
+            <h1>Faculty Notes</h1>
+            <select id="facultySort" onchange="sortNotes('faculty')">
+                <option value="name">Sort by Subject</option>
+                <option value="upload">Sort by Upload</option>
+            </select>
+
+            <div id="facultyNotes" class="notes-grid"></div>
+        </section>
+
+        <!-- STUDENT -->
+        <section id="student" class="page">
+            <h1>Student Notes</h1>
+            <select id="studentSort" onchange="sortNotes('student')">
+                <option value="name">Sort by Subject</option>
+                <option value="upload">Sort by Upload</option>
+            </select>
+
+            <div id="studentNotes" class="notes-grid"></div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

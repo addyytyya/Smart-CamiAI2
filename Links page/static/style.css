@@ -1,0 +1,175 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background: #f2f4f8;
+    color: #1f2937;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+    background: #ffffff;
+    padding: 20px 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* ===== THEME TOGGLE BUTTON ===== */
+.theme-toggle {
+    border: none;
+    background: #f1f5f9;
+    font-size: 16px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: #e2e8f0;
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* ===== TITLE SECTION ===== */
+.title-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.title-section h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.title-section p {
+    font-size: 16px;
+    color: #6b7280;
+}
+
+/* ===== MAIN PAGE / LINKS GRID ===== */
+.page {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 20px 40px 40px;
+}
+
+.links-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    color: #2563eb;
+    font-size: 20px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.card ul {
+    list-style: none;
+    width: 100%;
+}
+
+.card ul li {
+    margin: 8px 0;
+}
+
+.card ul li a {
+    text-decoration: none;
+    padding: 8px 12px;
+    display: block;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #1f2937;
+    text-align: center;
+    transition: background 0.25s, color 0.25s;
+}
+
+.card ul li a:hover {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 18px 20px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* ================= DARK MODE ================= */
+body.dark {
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+body.dark .topbar {
+    background: #020617;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+body.dark .theme-toggle {
+    background: #1e293b;
+    color: #e5e7eb;
+}
+
+body.dark .card {
+    background: #020617;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+body.dark .title-section p,
+body.dark footer {
+    color: #94a3b8;
+}
+
+body.dark .card ul li a {
+    background: #1e293b;
+    color: #e5e7eb;
+}
+
+body.dark .card ul li a:hover {
+    background: #2563eb;
+    color: #fff;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus | Useful Links</title>
+    <link rel="stylesheet" href="/links/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <a href="/" style="text-decoration: none; color: inherit; font-size: 20px;">←</a>
+        <h1>Smart Campus</h1>
+    </div>
+    <button class="theme-toggle" id="theme-toggle">🌙</button>
+</header>
+
+<section class="title-section">
+    <h2>Useful Academic Links</h2>
+    <p>All essential resources at one place</p>
+</section>
+
+<main class="page">
+    <div class="links-container">
+        {% for category, items in links.items() %}
+        <div class="card">
+            <h3>{{ category }}</h3>
+            <ul>
+                {% for link in items %}
+                <li><a href="{{ link.url }}" target="_blank">{{ link.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer>
+    &copy; 2026 Smart Campus. All rights reserved.
+</footer>
+
+<script>
+const toggleBtn = document.getElementById('theme-toggle');
+
+toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    toggleBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+});
+
+// Load saved theme
+if(localStorage.getItem('theme') === 'dark'){
+    document.body.classList.add('dark');
+    toggleBtn.textContent = '☀️';
+}
+</script>
+
+</body>
+</html>

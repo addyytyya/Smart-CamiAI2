@@ -1,0 +1,342 @@
+/* =======================
+   GLOBAL RESET & BASE
+======================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #111827;
+}
+
+/* =======================
+   APP LAYOUT
+======================= */
+.app {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* =======================
+   SIDEBAR
+======================= */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    padding: 32px 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sidebar button {
+    background: none;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.sidebar button:hover {
+    background: #eef2ff;
+}
+
+.sidebar button.active {
+    background: #e0e7ff;
+    font-weight: 600;
+}
+
+/* =======================
+   MAIN CONTENT
+======================= */
+.content {
+    flex: 1;
+    padding: 40px 50px;
+    overflow-y: auto;
+}
+
+/* =======================
+   PAGE VISIBILITY
+======================= */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* =======================
+   HEADINGS & TEXT
+======================= */
+.page h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #6b7280;
+    margin-bottom: 32px;
+}
+
+/* =======================
+   HOME GRID
+======================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+/* =======================
+   CARD DESIGN
+======================= */
+.card {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.card.action {
+    background: #eef6ff;
+}
+
+.card.wide {
+    max-width: 640px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+/* =======================
+   BUTTONS
+======================= */
+button {
+    margin-top: 16px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+button.primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+button.primary:hover {
+    background: #1e4fd8;
+}
+
+/* =======================
+   FORM (UPLOAD PAGE)
+======================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+input,
+select,
+textarea {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2563eb;
+}
+
+textarea {
+    resize: none;
+    min-height: 90px;
+}
+
+/* =======================
+   NOTES LIBRARY GRID
+======================= */
+.notes-grid {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* =======================
+   NOTE CARD
+======================= */
+.note-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.note-card strong {
+    font-size: 15px;
+}
+
+.note-card small {
+    color: #6b7280;
+}
+
+.note-card a {
+    margin-top: 6px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.note-card a:hover {
+    text-decoration: underline;
+}
+
+/* =======================
+   SORT DROPDOWN
+======================= */
+select {
+    max-width: 240px;
+    margin-top: 16px;
+}
+
+/* =======================
+   SCROLLBAR (SUBTLE)
+======================= */
+.content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.content::-webkit-scrollbar-thumb {
+    background: #c7d2fe;
+    border-radius: 10px;
+}
+
+.content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* =======================
+   DARK MODE
+======================= */
+body.dark {
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+body.dark .sidebar {
+    background: #020617;
+    border-right: 1px solid #1e293b;
+}
+
+body.dark .sidebar button {
+    color: #e5e7eb;
+}
+
+body.dark .sidebar button:hover,
+body.dark .sidebar button.active {
+    background: #1e293b;
+}
+
+body.dark .content {
+    background: #0f172a;
+}
+
+body.dark .card {
+    background: #020617;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+body.dark .card.action {
+    background: #020617;
+}
+
+body.dark .card p,
+body.dark .subtitle,
+body.dark small {
+    color: #9ca3af;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #020617;
+    color: #e5e7eb;
+    border: 1px solid #1e293b;
+}
+
+body.dark input:focus,
+body.dark select:focus,
+body.dark textarea:focus {
+    border-color: #2563eb;
+}
+
+body.dark .note-card {
+    background: #020617;
+}
+
+body.dark a {
+    color: #60a5fa;
+}
+
+/* DARK TOGGLE BUTTON */
+.dark-toggle {
+    margin-top: auto;
+}
+
+.dark-toggle button {
+    width: 100%;
+    background: #f1f5f9;
+    color: #111827;
+}
+
+body.dark .dark-toggle button {
+    background: #1e293b;
+    color: #e5e7eb;
+}
